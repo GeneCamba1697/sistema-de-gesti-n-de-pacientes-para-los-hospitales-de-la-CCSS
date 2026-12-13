@@ -32,5 +32,6 @@ const consultaSchema = new mongoose.Schema({
     collection: 'consultas'
 });
 
-module.exports = mongoose.model('Consulta', consultaSchema);
+module.exports = mongoose.models.Consulta ||
+    mongoose.model('Consulta', consultaSchema);
 

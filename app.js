@@ -9,11 +9,32 @@ app.use(express.json());
 
 app.use(express.static('public'));
 
+// Importaciones
 const pacientesRoutes = require('./routes/pacientes');
-app.use('/api/pacientes', pacientesRoutes);
-
 const consultasRoutes = require('./routes/consultas');
+const centrosRoutes = require('./routes/centros');
+const personalRoutes = require('./routes/personal');
+const laboratoriosRoutes = require('./routes/laboratorios');
+const imagenesRoutes = require('./routes/imagenes');
+const cirugiasRoutes = require('./routes/cirugias');
+const usuariosRoutes = require('./routes/usuarios');
+const auditoriaRoutes = require('./routes/auditoria');
+const reportesRoutes = require('./routes/reportes');
+
+// Disparadores automaticos
+const auditarPacientes = require('./services/disparadores');
+
+// Rutas de la aplicacion
+app.use('/api/pacientes', auditarPacientes, pacientesRoutes);
 app.use('/api/consultas', consultasRoutes);
+app.use('/api/centros', centrosRoutes);
+app.use('/api/personal', personalRoutes);
+app.use('/api/laboratorios', laboratoriosRoutes);
+app.use('/api/imagenes', imagenesRoutes);
+app.use('/api/cirugias', cirugiasRoutes);
+app.use('/api/usuarios', usuariosRoutes);
+app.use('/api/auditoria', auditoriaRoutes);
+app.use('/api/reportes', reportesRoutes);
 
 const PORT = process.env.PORT || 3000;
 
